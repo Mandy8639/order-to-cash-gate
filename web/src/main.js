@@ -19,7 +19,7 @@ const esc = (s) =>
   }[c]));
 
 const money = (c) =>
-  c == null ? "—" : "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  c == null ? "-" : "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const chip = (v) => `<span class="chip chip-${esc(v)}">${esc(v)}</span>`;
 
@@ -67,7 +67,7 @@ function render(data) {
       <td class="mono">${esc(p.external_ref)}</td>
       <td class="num">${money(p.amount_cents)}</td>
       <td class="num">${money(p.applied_cents)}</td>
-      <td class="mono">${esc(p.matched_invoice_id ?? "—")}</td>
+      <td class="mono">${esc(p.matched_invoice_id ?? "-")}</td>
       <td>${chip(p.status)}</td>
     </tr>`).join("");
 
@@ -130,18 +130,18 @@ function render(data) {
       <div class="cards">${statCards}</div>
     </section>
 
-    <section><h2>Frozen eval — cases hashed before the engine was written</h2>
+    <section><h2>Frozen eval: cases hashed before the engine was written</h2>
       <table><thead><tr><th>Check</th><th>Result</th></tr></thead>
       <tbody>${evalRows}</tbody></table>
       <p class="note">cases.json sha256: <span class="mono">${esc(ev.cases_sha256)}</span></p>
     </section>
 
-    <section><h2>Decision journal — every proposal, verdict, and human decision</h2>
+    <section><h2>Decision journal: every proposal, verdict, and human decision</h2>
       <table><thead><tr><th>Source / hold</th><th>Action</th><th>Target</th><th>Verdict and reasons</th><th>Idempotency key</th></tr></thead>
       <tbody>${journalRows}</tbody></table>
     </section>
 
-    <section><h2>Ledger writes — applied once, replays suppressed</h2>
+    <section><h2>Ledger writes: applied once, replays suppressed</h2>
       <table><thead><tr><th>Idempotency key</th><th>Action</th><th>Amount</th><th>Outcome</th></tr></thead>
       <tbody>${writeRows}</tbody></table>
       <p class="note">Final ledger digest: <span class="mono">${esc(sc.ledger_digest)}</span></p>
