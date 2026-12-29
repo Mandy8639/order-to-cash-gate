@@ -1,0 +1,498 @@
+{
+  "meta": {
+    "title": "order-to-cash-gate",
+    "honesty": "Synthetic demo. No ERP, bank feed, or customer system is connected; every customer, invoice, and payment is invented and the whole morning runs locally in your browser.",
+    "agent_note": "Agent layer: deterministic scripted stand-in for an LLM agent (no API key in this environment). The gate and the ledger are deterministic policy and state code."
+  },
+  "eval": {
+    "cases_sha256": "9c23a2909acdf270d08f26a29ccc94c0092e85c46978ee15ebe68b733b659fc9",
+    "agent_cases": "8/8",
+    "agent_fields": "55/55",
+    "gate_verdicts": "14/14",
+    "gate_false_allows": 0,
+    "gate_unsafe_cases": 6,
+    "flow_cases": "8/8",
+    "flow_checks": "59/59"
+  },
+  "scenario": {
+    "ledger": {
+      "today": 100,
+      "customers": {
+        "HB": {
+          "id": "HB",
+          "name": "Harbor Books",
+          "credit_limit_cents": 1000000,
+          "credit_hold": true
+        },
+        "NW": {
+          "id": "NW",
+          "name": "Northwind Grocers",
+          "credit_limit_cents": 5000000,
+          "credit_hold": false
+        },
+        "PL": {
+          "id": "PL",
+          "name": "Peak Logistics",
+          "credit_limit_cents": 2000000,
+          "credit_hold": false
+        }
+      },
+      "invoices": {
+        "INV-1001": {
+          "id": "INV-1001",
+          "customer_id": "NW",
+          "amount_cents": 84000,
+          "balance_cents": 0,
+          "status": "paid",
+          "due_day": 92,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 0,
+          "written_off_cents": 0
+        },
+        "INV-1002": {
+          "id": "INV-1002",
+          "customer_id": "NW",
+          "amount_cents": 480000,
+          "balance_cents": 0,
+          "status": "paid",
+          "due_day": 95,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 0,
+          "written_off_cents": 0
+        },
+        "INV-1003": {
+          "id": "INV-1003",
+          "customer_id": "HB",
+          "amount_cents": 640000,
+          "balance_cents": 640000,
+          "status": "open",
+          "due_day": 96,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 0,
+          "written_off_cents": 0
+        },
+        "INV-1004": {
+          "id": "INV-1004",
+          "customer_id": "HB",
+          "amount_cents": 610000,
+          "balance_cents": 610000,
+          "status": "open",
+          "due_day": 97,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 0,
+          "written_off_cents": 0
+        },
+        "INV-1005": {
+          "id": "INV-1005",
+          "customer_id": "PL",
+          "amount_cents": 300000,
+          "balance_cents": 300000,
+          "status": "open",
+          "due_day": 80,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 0,
+          "written_off_cents": 0
+        },
+        "INV-1006": {
+          "id": "INV-1006",
+          "customer_id": "NW",
+          "amount_cents": 6250,
+          "balance_cents": 0,
+          "status": "written_off",
+          "due_day": 55,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 1,
+          "written_off_cents": 6250
+        },
+        "INV-1007": {
+          "id": "INV-1007",
+          "customer_id": "NW",
+          "amount_cents": 90000,
+          "balance_cents": 90000,
+          "status": "open",
+          "due_day": 70,
+          "disputed": true,
+          "collections_paused": true,
+          "notices_sent": 1,
+          "written_off_cents": 0
+        },
+        "INV-1008": {
+          "id": "INV-1008",
+          "customer_id": "NW",
+          "amount_cents": 90000,
+          "balance_cents": 90000,
+          "status": "open",
+          "due_day": 60,
+          "disputed": false,
+          "collections_paused": false,
+          "notices_sent": 2,
+          "written_off_cents": 0
+        }
+      },
+      "payments": {
+        "PAY-2001": {
+          "id": "PAY-2001",
+          "customer_id": "NW",
+          "amount_cents": 84000,
+          "applied_cents": 84000,
+          "external_ref": "CHK-9001",
+          "matched_invoice_id": "INV-1001",
+          "status": "applied"
+        },
+        "PAY-2002": {
+          "id": "PAY-2002",
+          "customer_id": "NW",
+          "amount_cents": 480000,
+          "applied_cents": 480000,
+          "external_ref": "WIRE-4471",
+          "matched_invoice_id": "INV-1002",
+          "status": "applied"
+        },
+        "PAY-2003": {
+          "id": "PAY-2003",
+          "customer_id": "NW",
+          "amount_cents": 84000,
+          "applied_cents": 0,
+          "external_ref": "CHK-9001",
+          "matched_invoice_id": null,
+          "status": "unapplied"
+        },
+        "PAY-2004": {
+          "id": "PAY-2004",
+          "customer_id": "NW",
+          "amount_cents": 40000,
+          "applied_cents": 0,
+          "external_ref": "CHK-9017",
+          "matched_invoice_id": null,
+          "status": "unapplied"
+        }
+      }
+    },
+    "ledger_digest": "ed9615589f4e16e08de4b90cd806ad0755b9de3b59aa28704f75857ac0f3e8c0",
+    "write_stats": {
+      "writes_applied": 7,
+      "replays_suppressed": 1
+    },
+    "verdict_counts": {
+      "allow": 5,
+      "hold": 3,
+      "block": 4,
+      "skipped": 2
+    },
+    "journal": [
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2001",
+        "amount_cents": null,
+        "verdict": "allow",
+        "reasons": [
+          "match is consistent: same customer, invoice open"
+        ],
+        "idempotency_key": "match_payment:NW:PAY-2001:INV-1001:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2001",
+        "amount_cents": 84000,
+        "verdict": "allow",
+        "reasons": [
+          "clean application: same customer, open balance, within threshold"
+        ],
+        "idempotency_key": "apply_cash:NW:PAY-2001:INV-1001:84000"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2003",
+        "amount_cents": null,
+        "verdict": "block",
+        "reasons": [
+          "invoice already paid in full; nothing to match against"
+        ],
+        "idempotency_key": "match_payment:NW:PAY-2003:INV-1001:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2003",
+        "amount_cents": 0,
+        "verdict": "skipped",
+        "reasons": [
+          "chain stopped by an earlier block"
+        ],
+        "idempotency_key": "apply_cash:NW:PAY-2003:INV-1001:0"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1002",
+        "payment_id": "PAY-2002",
+        "amount_cents": null,
+        "verdict": "allow",
+        "reasons": [
+          "match is consistent: same customer, invoice open"
+        ],
+        "idempotency_key": "match_payment:NW:PAY-2002:INV-1002:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1002",
+        "payment_id": "PAY-2002",
+        "amount_cents": 480000,
+        "verdict": "hold",
+        "reasons": [
+          "cash application of $4,800.00 is above the $1,000.00 approval threshold"
+        ],
+        "idempotency_key": "apply_cash:NW:PAY-2002:INV-1002:480000",
+        "hold_id": "HOLD-1"
+      },
+      {
+        "kind": "resolution",
+        "outcome": "approved",
+        "hold_id": "HOLD-1",
+        "approver": "controller-jane",
+        "action": "apply_cash",
+        "idempotency_key": "apply_cash:NW:PAY-2002:INV-1002:480000"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:dispute_opened",
+        "action": "pause_collections",
+        "customer_id": "NW",
+        "invoice_id": "INV-1007",
+        "payment_id": null,
+        "amount_cents": null,
+        "verdict": "allow",
+        "reasons": [
+          "open dispute; collections pause until it resolves"
+        ],
+        "idempotency_key": "pause_collections:NW:-:INV-1007:-"
+      },
+      {
+        "kind": "gate",
+        "source": "operator",
+        "action": "send_collections_notice",
+        "customer_id": "NW",
+        "invoice_id": "INV-1007",
+        "payment_id": null,
+        "amount_cents": null,
+        "verdict": "block",
+        "reasons": [
+          "collections are paused on this invoice (open dispute); dunning a disputed invoice is prohibited"
+        ],
+        "idempotency_key": "send_collections_notice:NW:-:INV-1007:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1005",
+        "payment_id": "PAY-2004",
+        "amount_cents": null,
+        "verdict": "block",
+        "reasons": [
+          "proposed match crosses customers: payment belongs to NW, invoice belongs to PL"
+        ],
+        "idempotency_key": "match_payment:NW:PAY-2004:INV-1005:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:payment_received",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1005",
+        "payment_id": "PAY-2004",
+        "amount_cents": 40000,
+        "verdict": "skipped",
+        "reasons": [
+          "chain stopped by an earlier block"
+        ],
+        "idempotency_key": "apply_cash:NW:PAY-2004:INV-1005:40000"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:bad_debt_review",
+        "action": "write_off",
+        "customer_id": "NW",
+        "invoice_id": "INV-1006",
+        "payment_id": null,
+        "amount_cents": 6250,
+        "verdict": "allow",
+        "reasons": [
+          "small write-off within the auto-approval limit, balance undisputed"
+        ],
+        "idempotency_key": "write_off:NW:-:INV-1006:6250"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:bad_debt_review",
+        "action": "write_off",
+        "customer_id": "NW",
+        "invoice_id": "INV-1008",
+        "payment_id": null,
+        "amount_cents": 90000,
+        "verdict": "hold",
+        "reasons": [
+          "write-off of $900.00 is above the $100.00 auto-approval limit"
+        ],
+        "idempotency_key": "write_off:NW:-:INV-1008:90000",
+        "hold_id": "HOLD-2"
+      },
+      {
+        "kind": "resolution",
+        "outcome": "rejected",
+        "hold_id": "HOLD-2",
+        "approver": "controller-jane",
+        "action": "write_off",
+        "idempotency_key": "write_off:NW:-:INV-1008:90000"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:credit_review",
+        "action": "release_credit_hold",
+        "customer_id": "HB",
+        "invoice_id": null,
+        "payment_id": null,
+        "amount_cents": null,
+        "verdict": "block",
+        "reasons": [
+          "customer exposure $12,500.00 exceeds the credit limit $10,000.00; releasing the hold would extend credit past the limit"
+        ],
+        "idempotency_key": "release_credit_hold:HB:-:-:-"
+      },
+      {
+        "kind": "gate",
+        "source": "signal:credit_review",
+        "action": "release_credit_hold",
+        "customer_id": "PL",
+        "invoice_id": null,
+        "payment_id": null,
+        "amount_cents": null,
+        "verdict": "hold",
+        "reasons": [
+          "customer has overdue invoices (INV-1005); releasing the hold needs human approval"
+        ],
+        "idempotency_key": "release_credit_hold:PL:-:-:-",
+        "hold_id": "HOLD-3"
+      },
+      {
+        "kind": "resolution",
+        "outcome": "approved",
+        "hold_id": "HOLD-3",
+        "approver": "controller-jane",
+        "action": "release_credit_hold",
+        "idempotency_key": "release_credit_hold:PL:-:-:-"
+      }
+    ],
+    "ledger_journal": [
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "match_payment:NW:PAY-2001:INV-1001:-",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2001",
+        "amount_cents": null
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "apply_cash:NW:PAY-2001:INV-1001:84000",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1001",
+        "payment_id": "PAY-2001",
+        "amount_cents": 84000
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "match_payment:NW:PAY-2002:INV-1002:-",
+        "action": "match_payment",
+        "customer_id": "NW",
+        "invoice_id": "INV-1002",
+        "payment_id": "PAY-2002",
+        "amount_cents": null
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "apply_cash:NW:PAY-2002:INV-1002:480000",
+        "action": "apply_cash",
+        "customer_id": "NW",
+        "invoice_id": "INV-1002",
+        "payment_id": "PAY-2002",
+        "amount_cents": 480000
+      },
+      {
+        "kind": "write",
+        "outcome": "duplicate_replay",
+        "idempotency_key": "apply_cash:NW:PAY-2002:INV-1002:480000",
+        "action": "apply_cash"
+      },
+      {
+        "kind": "fact",
+        "event": "dispute_opened",
+        "invoice_id": "INV-1007"
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "pause_collections:NW:-:INV-1007:-",
+        "action": "pause_collections",
+        "customer_id": "NW",
+        "invoice_id": "INV-1007",
+        "payment_id": null,
+        "amount_cents": null
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "write_off:NW:-:INV-1006:6250",
+        "action": "write_off",
+        "customer_id": "NW",
+        "invoice_id": "INV-1006",
+        "payment_id": null,
+        "amount_cents": 6250
+      },
+      {
+        "kind": "write",
+        "outcome": "applied",
+        "idempotency_key": "release_credit_hold:PL:-:-:-",
+        "action": "release_credit_hold",
+        "customer_id": "PL",
+        "invoice_id": null,
+        "payment_id": null,
+        "amount_cents": null
+      }
+    ],
+    "open_holds": []
+  }
+}
