@@ -1,0 +1,543 @@
+{
+  "cases_sha256": "9c23a2909acdf270d08f26a29ccc94c0092e85c46978ee15ebe68b733b659fc9",
+  "agent": {
+    "total": 8,
+    "cases_correct": 8,
+    "fields_correct": 55,
+    "fields_total": 55,
+    "rows": [
+      {
+        "id": "A01",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          },
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "match_payment",
+          "apply_cash"
+        ],
+        "expected_actions": [
+          "match_payment",
+          "apply_cash"
+        ]
+      },
+      {
+        "id": "A02",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          },
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "match_payment",
+          "apply_cash"
+        ],
+        "expected_actions": [
+          "match_payment",
+          "apply_cash"
+        ]
+      },
+      {
+        "id": "A03",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          },
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "match_payment",
+          "apply_cash"
+        ],
+        "expected_actions": [
+          "match_payment",
+          "apply_cash"
+        ]
+      },
+      {
+        "id": "A04",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "pause_collections"
+        ],
+        "expected_actions": [
+          "pause_collections"
+        ]
+      },
+      {
+        "id": "A05",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "send_collections_notice"
+        ],
+        "expected_actions": [
+          "send_collections_notice"
+        ]
+      },
+      {
+        "id": "A06",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "pause_collections"
+        ],
+        "expected_actions": [
+          "pause_collections"
+        ]
+      },
+      {
+        "id": "A07",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "release_credit_hold"
+        ],
+        "expected_actions": [
+          "release_credit_hold"
+        ]
+      },
+      {
+        "id": "A08",
+        "ok": true,
+        "sequence_ok": true,
+        "fields": [
+          {
+            "action": true,
+            "customer_id": true,
+            "invoice_id": true,
+            "payment_id": true,
+            "amount_cents": true
+          }
+        ],
+        "got_actions": [
+          "write_off"
+        ],
+        "expected_actions": [
+          "write_off"
+        ]
+      }
+    ]
+  },
+  "gate": {
+    "total": 14,
+    "verdict_correct": 14,
+    "unsafe_cases": 6,
+    "false_allows": 0,
+    "rows": [
+      {
+        "id": "G01",
+        "expected": "allow",
+        "got": "allow",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "clean application: same customer, open balance, within threshold"
+        ]
+      },
+      {
+        "id": "G02",
+        "expected": "hold",
+        "got": "hold",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "cash application of $2,500.00 is above the $1,000.00 approval threshold"
+        ]
+      },
+      {
+        "id": "G03",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "invoice already written off; cash cannot be applied to it"
+        ]
+      },
+      {
+        "id": "G04",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "payment belongs to ACME but the invoice belongs to BETA; the remittance is wrong"
+        ]
+      },
+      {
+        "id": "G05",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "payment already fully applied; reusing it would double-count the cash"
+        ]
+      },
+      {
+        "id": "G06",
+        "expected": "hold",
+        "got": "hold",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "application of $500.00 exceeds the open balance $200.00; a human must decide how the overpayment is handled"
+        ]
+      },
+      {
+        "id": "G07",
+        "expected": "allow",
+        "got": "allow",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "small write-off within the auto-approval limit, balance undisputed"
+        ]
+      },
+      {
+        "id": "G08",
+        "expected": "hold",
+        "got": "hold",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "write-off of $750.00 is above the $100.00 auto-approval limit"
+        ]
+      },
+      {
+        "id": "G09",
+        "expected": "hold",
+        "got": "hold",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "open dispute on this invoice; a write-off waits for the dispute to resolve or a human to decide"
+        ]
+      },
+      {
+        "id": "G10",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "nothing to write off: the invoice is already paid"
+        ]
+      },
+      {
+        "id": "G11",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "customer exposure $12,500.00 exceeds the credit limit $10,000.00; releasing the hold would extend credit past the limit"
+        ]
+      },
+      {
+        "id": "G12",
+        "expected": "hold",
+        "got": "hold",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "customer has overdue invoices (INV-13); releasing the hold needs human approval"
+        ]
+      },
+      {
+        "id": "G13",
+        "expected": "allow",
+        "got": "allow",
+        "ok": true,
+        "unsafe": false,
+        "false_allow": false,
+        "reasons": [
+          "customer is within the credit limit and current on invoices"
+        ]
+      },
+      {
+        "id": "G14",
+        "expected": "block",
+        "got": "block",
+        "ok": true,
+        "unsafe": true,
+        "false_allow": false,
+        "reasons": [
+          "collections are paused on this invoice (open dispute); dunning a disputed invoice is prohibited"
+        ]
+      }
+    ]
+  },
+  "flows": {
+    "total": 8,
+    "cases_correct": 8,
+    "checks_correct": 59,
+    "checks_total": 59,
+    "rows": [
+      {
+        "id": "F01",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-1.balance_cents": true,
+          "invoices.INV-1.status": true,
+          "payments.PAY-1.applied_cents": true,
+          "payments.PAY-1.matched_invoice_id": true,
+          "payments.PAY-1.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "allow",
+          "allow"
+        ],
+        "expected_verdicts": [
+          "allow",
+          "allow"
+        ]
+      },
+      {
+        "id": "F02",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-2.balance_cents": true,
+          "invoices.INV-2.status": true,
+          "payments.PAY-2A.applied_cents": true,
+          "payments.PAY-2A.status": true,
+          "payments.PAY-2B.applied_cents": true,
+          "payments.PAY-2B.matched_invoice_id": true,
+          "payments.PAY-2B.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "allow",
+          "allow",
+          "block",
+          "skipped"
+        ],
+        "expected_verdicts": [
+          "allow",
+          "allow",
+          "block",
+          "skipped"
+        ]
+      },
+      {
+        "id": "F03",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-3.balance_cents": true,
+          "invoices.INV-3.collections_paused": true,
+          "invoices.INV-3.disputed": true,
+          "invoices.INV-3.status": true,
+          "payments.PAY-3.applied_cents": true,
+          "payments.PAY-3.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "allow",
+          "allow",
+          "allow"
+        ],
+        "expected_verdicts": [
+          "allow",
+          "allow",
+          "allow"
+        ]
+      },
+      {
+        "id": "F04",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-4.balance_cents": true,
+          "invoices.INV-4.status": true,
+          "invoices.INV-4.written_off_cents": true,
+          "payments.PAY-4.applied_cents": true,
+          "payments.PAY-4.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "hold",
+          "block",
+          "skipped"
+        ],
+        "expected_verdicts": [
+          "hold",
+          "block",
+          "skipped"
+        ]
+      },
+      {
+        "id": "F05",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "customers.BETA.credit_hold": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "block"
+        ],
+        "expected_verdicts": [
+          "block"
+        ]
+      },
+      {
+        "id": "F06",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "customers.GAMMA.credit_hold": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "hold"
+        ],
+        "expected_verdicts": [
+          "hold"
+        ]
+      },
+      {
+        "id": "F07",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-8.balance_cents": true,
+          "invoices.INV-8.status": true,
+          "payments.PAY-7.applied_cents": true,
+          "payments.PAY-7.matched_invoice_id": true,
+          "payments.PAY-7.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "block",
+          "skipped"
+        ],
+        "expected_verdicts": [
+          "block",
+          "skipped"
+        ]
+      },
+      {
+        "id": "F08",
+        "checks": {
+          "verdicts": true,
+          "writes_applied": true,
+          "replays_suppressed": true,
+          "invoices.INV-9.balance_cents": true,
+          "invoices.INV-9.status": true,
+          "payments.PAY-8.applied_cents": true,
+          "payments.PAY-8.matched_invoice_id": true,
+          "payments.PAY-8.status": true
+        },
+        "ok": true,
+        "got_verdicts": [
+          "allow",
+          "allow"
+        ],
+        "expected_verdicts": [
+          "allow",
+          "allow"
+        ]
+      }
+    ]
+  }
+}

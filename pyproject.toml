@@ -1,0 +1,8 @@
+[project]
+name = "order-to-cash-gate"
+version = "0.1.0"
+description = "Agent harness for order-to-cash work: a simulated AR ledger, a scripted agent stand-in, a deterministic gate in front of irreversible actions, human approval with resume, and idempotent ledger writes. Synthetic pattern artefact."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
